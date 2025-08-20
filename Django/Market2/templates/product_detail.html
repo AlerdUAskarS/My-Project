@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ product.name }}</title>
+  <style>
+    body {
+      background-color: #111;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background-color: #222;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.6);
+    }
+
+    .container h1 {
+      margin-top: 0;
+    }
+
+    .product-img {
+      max-width: 100%;
+      height: auto;
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
+
+    .price {
+      font-size: 20px;
+      color: #e74c3c;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .new {
+      display: inline-block;
+      background: #e74c3c;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 5px;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 30px;
+      color: #eee;
+      text-decoration: none;
+      padding: 6px 10px;
+      background-color: #333;
+      border-radius: 4px;
+    }
+
+    .back-link:hover {
+      background-color: #555;
+    }
+
+    .review {
+      background-color: #1a1a1a;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .review strong {
+      color: #f2f2f2;
+    }
+
+    .review small {
+      color: #888;
+    }
+
+    .review-form textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      margin-bottom: 10px;
+      resize: vertical;
+    }
+
+    .review-form button {
+      background-color: #e74c3c;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .review-form button:hover {
+      background-color: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>
+      {{ product.name }}
+      {% if product.is_new %}<span class="new">NEW</span>{% endif %}
+    </h1>
+
+    {% if product.image %}
+      <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-img">
+    {% endif %}
+
+    <p class="price">Ціна: {{ product.price }} грн</p>
+    <p>{{ product.description }}</p>
+
+    {% if product.seller %}
+      <p><strong>Продавець:</strong> {{ product.seller.username }}</p>
+    {% endif %}
+
+    <a href="{% url 'home' %}" class="back-link">&larr; Назад до товарів</a>
+
+    <hr style="margin:40px 0; border-color: #444;">
+
+    <h2>Відгуки</h2>
+
+    {% for review in reviews %}
+      <div class="review">
+        <strong>{{ review.author.username }}</strong><br>
+        <small>{{ review.created_at|date:"d.m.Y H:i" }}</small>
+        <p>{{ review.text }}</p>
+      </div>
+    {% empty %}
+      <p>Ще немає відгуків.</p>
+    {% endfor %}
+
+    {% if user.is_authenticated %}
+      <form method="post" class="review-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Надіслати відгук</button>
+      </form>
+    {% else %}
+      <p><a href="{% url 'login' %}" style="color:#e74c3c;">Увійдіть</a>, щоб залишити відгук.</p>
+    {% endif %}
+  </div>
+</body>
+</html>

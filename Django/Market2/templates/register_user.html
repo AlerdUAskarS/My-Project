@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Реєстрація користувача</title>
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            background-color: #000;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background-color: #4a4a4a;
+            border-radius: 15px;
+            padding: 30px 40px;
+            width: 350px;
+            box-shadow: 0 0 15px rgba(255,255,255,0.1);
+            box-sizing: border-box;
+        }
+        h2 {
+            color: #eee;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        form input[type="text"],
+        form input[type="email"],
+        form input[type="password"],
+        form textarea,
+        form select {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: #dcdcdc;
+            box-sizing: border-box;
+            font-size: 14px;
+            color: #888; /* колір введеного тексту */
+        }
+        /* Плейсхолдер чорного кольору */
+        form input::placeholder,
+        form textarea::placeholder {
+            color: #000;
+            opacity: 1; /* Щоб в усіх браузерах плейсхолдер був повністю чорний */
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #d32f2f; /* яскраво-червоний */
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #9a2424; /* темніший червоний */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Реєстрація користувача</h2>
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Логін" required>
+            <input type="email" name="email" placeholder="Електронна пошта" required>
+            <input type="password" name="password" placeholder="Пароль" required>
+            <button type="submit">Зареєструватися</button>
+        </form>
+    </div>
+</body>
+</html>

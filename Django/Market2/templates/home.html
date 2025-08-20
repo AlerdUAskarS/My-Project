@@ -1,0 +1,136 @@
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <title>Головна сторінка</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        nav {
+            background-color: #2d89ef;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .product {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #fafafa;
+        }
+        .product img {
+            max-width: 150px;
+            max-height: 150px;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .product h3 {
+            margin: 0 0 10px 0;
+        }
+        .product p {
+            margin: 5px 0;
+        }
+        .price {
+            font-weight: bold;
+            color: #2d89ef;
+        }
+        .new-badge {
+            display: inline-block;
+            background-color: #e74c3c;
+            color: white;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 10px;
+            font-size: 0.9em;
+        }
+        form {
+            margin-top: 10px;
+        }
+        input[type="number"] {
+            width: 60px;
+            padding: 5px;
+            margin-right: 10px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #2d89ef;
+            color: white;
+            border: none;
+            padding: 7px 15px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #1b5bbf;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+        <a href="{% url 'home' %}">Головна</a>
+        <a href="{% url 'add_product' %}">Додати товар</a>
+        <a href="{% url 'login' %}">Увійти</a>
+        <a href="{% url 'register_user' %}">Реєстрація для юзера</a>
+        <a href="{% url 'register_admin' %}">Реєстрація для адміна</a>
+        <a href="{% url 'logout' %}">Вийти</a>
+</div>
+
+<nav>
+    <a href="{% url 'home' %}">Головна</a>
+    <a href="{% url 'add_product' %}">Додати товар</a>
+    <a href="{% url 'basket' %}">Кошик</a>
+    {% if user.is_authenticated %}
+        <a href="{% url 'logout' %}">Вийти</a>
+    {% else %}
+        <a href="{% url 'login' %}">Увійти</a>
+    {% endif %}
+</nav>
+
+<h1>Наші товари</h1>
+
+{% if products %}
+    {% for product in products %}
+        <div class="product">
+            <h3>
+                {{ product.name }}
+                {% if product.created_at|timesince:now < "3 days" %}
+                    <span class="new-badge">NEW</span>
+                {% endif %}
+            </h3>
+
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% endif %}
+            <p>{{ product.description }}</p>
+            <p class="price">Ціна: {{ product.price }} грн</p>
+
+            <form method="post" action="{% url 'add_to_basket' product.id %}">
+                {% csrf_token %}
+                <input type="number" name="count" value="1" min="1" required>
+                <button type="submit">Додати в кошик</button>
+            </form>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Товари відсутні.</p>
+{% endif %}
+
+</body>
+</html>

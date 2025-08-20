@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'about' %}">About</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>New Arrivals</h1>
+        <ul>
+            <li>Product A</li>
+            <li>Product B</li>
+            <li>Product C</li>
+        </ul>
+
+        <h1>Best Sellers</h1>
+        <ul>
+            <li>Product D</li>
+        </ul>
+    </main>
+</body>
+</html>

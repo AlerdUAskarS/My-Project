@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Додати товар</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #111;
+      color: #fff;
+    }
+
+    .sidebar {
+      height: 100%;
+      width: 60px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: #222;
+      overflow-x: hidden;
+      transition: 0.3s;
+      z-index: 1;
+    }
+
+    .sidebar:hover {
+      width: 200px;
+    }
+
+    .sidebar a {
+      padding: 10px 20px;
+      text-decoration: none;
+      font-size: 18px;
+      color: #fff;
+      display: block;
+      transition: 0.3s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: clip;
+      opacity: 0;
+    }
+
+    .sidebar:hover a {
+      opacity: 1;
+    }
+
+    .main-content {
+      margin-left: 60px;
+      padding: 20px;
+      transition: margin-left 0.3s;
+    }
+
+    .sidebar:hover ~ .main-content {
+      margin-left: 200px;
+    }
+
+    .product-header {
+      background-color: #333;
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      width: fit-content;
+      margin: 40px auto 20px auto;
+      font-size: 24px;
+    }
+
+    .form-container {
+      background-color: #444;
+      padding: 20px;
+      border-radius: 10px;
+      width: 350px;
+      margin: 0 auto;
+    }
+
+    .form-container input[type="text"],
+    .form-container input[type="number"],
+    .form-container textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+      background-color: #bbb;
+      color: black;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    .form-container textarea {
+      resize: vertical;
+      height: 100px;
+    }
+
+    .form-container input::placeholder,
+    .form-container textarea::placeholder {
+      color: black;
+    }
+
+    .upload-button {
+      background-color: #e74c3c;
+      color: black;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+      display: inline-block;
+    }
+
+    .upload-button:hover {
+      background-color: #c0392b;
+    }
+
+    .submit-button {
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      margin-top: 20px;
+      cursor: pointer;
+      width: 100%;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .submit-button:hover {
+      background-color: #c0392b;
+    }
+
+    .message {
+      background-color: #f8d7da;
+      color: #842029;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+        <a href="{% url 'home' %}">Головна</a>
+        <a href="{% url 'add_product' %}">Додати товар</a>
+        <a href="{% url 'login' %}">Увійти</a>
+        <a href="{% url 'register_user' %}">Реєстрація для юзера</a>
+        <a href="{% url 'register_admin' %}">Реєстрація для адміна</a>
+        <a href="{% url 'logout' %}">Вийти</a>
+  </div>
+
+  <div class="main-content">
+    <h2 class="product-header">Додати новий товар</h2>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <form class="form-container" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <input type="text" name="name" placeholder="Назва товару:" required>
+      <input type="number" name="price" placeholder="Ціна (грн):" step="0.01" min="0" required>
+      <textarea name="description" placeholder="Опис:" required></textarea>
+
+      <label class="upload-button" for="image">Фото (необов’язково)</label>
+      <input type="file" id="image" name="image" accept="image/*" style="display:none;">
+
+      <button class="submit-button" type="submit">Додати товар</button>
+    </form>
+  </div>
+</body>
+</html>

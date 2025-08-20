@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <title>Логін</title>
+    <style>
+        /* Фон чорний, центрування */
+        body, html {
+            height: 100%;
+            margin: 0;
+            background-color: #000;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* Контейнер сірий квадрат з заокругленнями */
+        .container {
+            background-color: #4a4a4a;
+            border-radius: 15px;
+            padding: 30px 40px;
+            width: 350px;
+            box-sizing: border-box;
+            box-shadow: 0 0 15px rgba(255,255,255,0.1);
+        }
+        h1 {
+            color: #eee;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        form label {
+            display: block;
+            margin-bottom: 15px;
+            color: #eee;
+            font-weight: bold;
+        }
+        /* Поля вводу світлі */
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 8px;
+            background-color: #dcdcdc;
+            font-size: 14px;
+            color: #000; /* текст чорний */
+            box-sizing: border-box;
+        }
+        /* Плейсхолдер чорний */
+        input::placeholder {
+            color: #000;
+            opacity: 1;
+        }
+        /* Кнопка червона */
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #d32f2f;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #9a2424;
+        }
+        /* Повідомлення про помилки червоного кольору */
+        p {
+            color: #ff6b6b;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Увійти</h1>
+        {% if messages %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+        <form method="POST">
+            {% csrf_token %}
+            <label>Логін:
+                <input type="text" name="username" placeholder="Введіть логін" required>
+            </label>
+            <label>Пароль:
+                <input type="password" name="password" placeholder="Введіть пароль" required>
+            </label>
+            <button type="submit">Увійти</button>
+        </form>
+    </div>
+</body>
+</html>

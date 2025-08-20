@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}Мій магазин{% endblock %}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        nav {
+            background-color: #2d89ef;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'home' %}">Головна</a>
+        <a href="{% url 'add_product' %}">Додати товар</a>
+        <a href="{% url 'login' %}">Увійти</a>
+        <a href="{% url 'register_user' %}">Реєстрація для юзера</a>
+        <a href="{% url 'register_admin' %}">Реєстрація для адміна</a>
+        <a href="{% url 'logout' %}">Вийти</a>
+        <!-- додай інші посилання за потребою -->
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+</body>
+</html>
+

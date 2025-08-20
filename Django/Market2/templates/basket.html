@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+  <body>
+  <h1>Ваш кошик</h1>
+    {% for item in basket_items %}
+      <p>{{ item.product.name }} — {{ item.count }} шт.</p>
+    {% empty %}
+      <p>Кошик порожній.</p>
+    {% endfor %}
+  </body>
+</html>
